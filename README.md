@@ -61,6 +61,23 @@ npm run build
 └── package.json
 ```
 
+## Site Map / Flow Graph
+```mermaid
+graph TD
+    A["Landing / Auth Card"] -->|"Register"| B["Account Created"]
+    A -->|"Sign in"| C["Session Active"]
+    C --> D["Todo Dashboard"]
+    D --> E["Add Todo"]
+    D --> F["Inline Edit Todo"]
+    D --> G["Mark Complete"]
+    D --> H["Filters & Sorting"]
+    G --> I["Item Confetti"]
+    D --> J["All Completed"]
+    J --> K["Global Confetti"]
+    D --> L["Logout"]
+    L --> A
+```
+
 ## API Endpoints
 
 **Authentication:**

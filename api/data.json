@@ -21,10 +21,10 @@
         "id": "7dfbe8930c318cc02e5cafcef30b400b",
         "title": "Task 1",
         "description": "Item 1 text content",
-        "completed": false,
+        "completed": true,
         "createdAt": "2026-02-17T10:24:03.787Z",
-        "editedAt": "2026-10-15T22:03:25.027Z",
-        "completedAt": null
+        "editedAt": "2026-10-16T02:51:36.789Z",
+        "completedAt": "2026-10-16T02:51:36.789Z"
       },
       {
         "id": "f71f0c89e37b2d4fa3af0e7dc906f451",
