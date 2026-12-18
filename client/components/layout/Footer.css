@@ -19,3 +19,7 @@
 .app-footer p {
   margin: 0;
 }
+
+.app-footer p + p {
+  margin-top: 0.35rem;
+}
