@@ -1,24 +1,32 @@
-# TodoApp-React
+---
+project: Todo-App-React-Node
+author: Leo Gurdian
+created: Feb 16, 2026
+lastUpdated: Dec 18, 2026
+---
 
-A modern todo application built with React, Node.js, and Express. Features user authentication, todo management with inline editing, filtering, sorting, and real-time sync between client and server.
+# Todo-App-React-Node
+
+A modern todo application built with React, Node.js, and Express. It supports user authentication, todo management with inline editing, filtering, sorting, browser persistence, and server persistence through JSON-backed API requests.
 
 ## Features
 
 - User authentication (register/login)
-- Create, read, update, delete todos
+- Create, read, update, and delete tasks
 - Inline editing with Save/Cancel
 - Filter by status (All/Active/Completed)
 - Sort by created, edited, title, or status
-- Real-time sync with server
-- Persistent sessions with localStorage
+- Automatic React UI updates after API operations
+- Persistent authentication and task UI state with localStorage
+- Server-side task persistence in `api/data.json`
 - Status messages (no popups)
 - Responsive design
 
 ## Quick Start
 
 ### Prerequisites
-- Node.js v26.4.0+ 
-- npm v7+
+- Node.js v26.15.1+ (LTS)
+- npm
 
 ### Installation & Run
 
@@ -39,11 +47,13 @@ npm run dev:client  # Frontend on http://localhost:5173
 npm run build
 ```
 
+The frontend API URL is configured with `VITE_API_URL` in `client/env/.env.local`. It defaults to `http://localhost:3000` in the React code.
+
 ## Tech Stack
 
 - **Frontend**: React 19, Vite, React Context API
 - **Backend**: Express.js, Node.js
-- **Data**: localStorage (client), JSON file (server)
+- **Data**: localStorage (browser state), JSON file (server data)
 - **Auth**: Bearer token authentication
 
 ## Project Structure
@@ -51,13 +61,18 @@ npm run build
 ```
 ├── api/
 │   ├── backend.js              # Express server
-│   └── data.json               # User and todo data
-├── src/
-│   ├── components/             # React components
+│   └── data.json               # User and task data
+├── client/
+│   ├── components/             # Shared layout and task UI components
 │   ├── context/                # Authentication context
+│   ├── env/.env.local          # Frontend API configuration
+│   ├── features/               # Authentication and dashboard features
 │   ├── hooks/                  # Custom hooks
-│   ├── css/                    # Stylesheets
-│   └── App.jsx                 # Main component
+│   ├── styles/                 # Application styles
+│   ├── App.jsx                 # Main application component
+│   └── main.jsx                # React entry point
+├── index.html                  # Vite HTML entry; loads client/main.jsx
+├── vite.config.js
 └── package.json
 ```
 
@@ -86,22 +101,21 @@ graph TD
 - `POST /logout` - Logout user
 - `GET /me` - Get current user
 
-**Todos** (all require Bearer token):
-- `GET /todos` - Get all todos
-- `POST /todos` - Create todo
-- `PUT /todos/:id` - Update todo
-- `DELETE /todos/:id` - Delete todo
+**Tasks** (all require Bearer token):
+- `GET /tasks` - Get all tasks
+- `POST /tasks` - Create task
+- `PUT /tasks/:id` - Update task
+- `DELETE /tasks/:id` - Delete task
 
 ## Notes
 
 - For development only (passwords stored in plain text)
-- Gradual migration from vanilla JS to React
-- Uses localStorage for client-side persistence
-
-## Author
-
-Coded by Leo Gurdian using React, Node.js, HTML, CSS, JavaScript. February 2026.
+- Authentication and task UI state are stored in localStorage
+- Server data is loaded from and saved to `api/data.json`
+- React provides immediate UI updates after successful API calls; there is no WebSocket or push-based real-time synchronization
+- The Vite frontend entry is `client/main.jsx`
+- `src/main.jsx` exists but is not the entry referenced by `index.html`
 
 ## License
 
-ISC
+No license has been specified for this project.
