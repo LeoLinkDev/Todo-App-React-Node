@@ -118,4 +118,6 @@ graph TD
 
 ## License
 
-No license has been specified for this project.
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
+
+This project is licensed under the [ISC License](./LICENSE).
