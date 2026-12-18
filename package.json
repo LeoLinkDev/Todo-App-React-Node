@@ -17,6 +17,7 @@
     "start": "node api/backend.js"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
     "cors": "^2.8.5",
     "express": "^5.2.1",
     "react": "^19.2.0",
