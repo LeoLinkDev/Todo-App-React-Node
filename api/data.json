@@ -4,7 +4,7 @@
       "username": "leo",
       "usernameKey": "leo",
       "password": "1234",
-      "token": "2634e9d80c28a75b54d3661ba483ccef0d8b3e3d02a271116525068c451b0cf0",
+      "token": "0b20747fe445d7f9936a0a2d6e673b622ff752fe7cac3ef5cdf35a06683167b4",
       "id": 1
     },
     "leo2": {
@@ -43,6 +43,15 @@
         "createdAt": "2026-10-15T22:04:40.958Z",
         "editedAt": null,
         "completedAt": "2026-10-15T22:04:40.958Z"
+      },
+      {
+        "id": "bbb1cadd6d7e5957c57b2596a9f088ce",
+        "title": "test",
+        "description": "vs code preview",
+        "completed": false,
+        "createdAt": "2026-12-18T09:36:11.577Z",
+        "editedAt": null,
+        "completedAt": null
       }
     ],
     "leo2": []

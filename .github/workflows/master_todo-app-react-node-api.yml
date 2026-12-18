@@ -23,6 +23,9 @@ jobs:
         with:
           node-version: '26'
 
+      - name: Set footer date
+        run: echo "VITE_LAST_UPDATED=$(git log -1 --date=format:%m/%d/%Y --format=%cd)" >> "$GITHUB_ENV"
+        
       - name: npm install, build, and test
         run: |
           npm install

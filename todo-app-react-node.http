@@ -1,0 +1,7 @@
+@Local_HostAddress = https://localhost:3000
+
+GET {{Local_HostAddress}}/health
+Accept: application/json
+
+@Prod_HostAddress = https://todo-app-react-node-api-anbfazb2gmh3dddb.southcentralus-01.azurewebsites.net
+

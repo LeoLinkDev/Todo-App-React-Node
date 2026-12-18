@@ -166,7 +166,7 @@ function TasksSection() {
         body: JSON.stringify(payload)
       });
       setTasks([created, ...tasks]);
-      e.target.reset();
+      setShowNewForm(false);
       showStatus('Task saved successfully!', 'success');
     } catch (error) {
       showStatus('Error saving task: ' + error.message, 'error');
