@@ -1,5 +1,5 @@
 {
-  "name": "todoapp-react",
+  "name": "todo-app-react-node",
   "private": true,
   "version": "1.7.0",
   "type": "module",
@@ -14,7 +14,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start": "npm run dev"
+    "start": "node api/backend.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
