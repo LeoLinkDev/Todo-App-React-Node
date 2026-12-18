@@ -47,7 +47,7 @@ npm run dev:client  # Frontend on http://localhost:5173
 npm run build
 ```
 
-The frontend API URL is configured with `VITE_API_URL` in `client/env/.env.local`. It defaults to `http://localhost:3000` in the React code.
+The frontend API URL is configured with `VITE_API_URL` in `client/env/.env.local` and `client/env/.env.production`. It defaults to `http://localhost:3000` in the React code.
 
 ## Tech Stack
 
