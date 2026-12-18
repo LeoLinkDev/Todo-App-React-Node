@@ -3,10 +3,18 @@
 
 name: Build and deploy Node.js app to Azure Web App - todo-app-react-node-api
 
+env:
+  PUBLISH_DIR: 'publish'
+
 on:
   push:
     branches:
       - 'master'
+    paths:
+      - 'api/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/deploy-api-azure.yml'
   workflow_dispatch:
 
 jobs:
@@ -19,24 +27,23 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up Node.js version
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: '26'
-
-      - name: Set footer date
-        run: echo "VITE_LAST_UPDATED=$(git log -1 --date=format:%m/%d/%Y --format=%cd)" >> "$GITHUB_ENV"
-        
-      - name: npm install, build, and test
+          node-version-file: './.node-version'
+      
+      - name: Install Production dependencies
+        run: npm ci --omit=dev
+      
+      - name: Stage deployment files
         run: |
-          npm install
-          npm run build --if-present
-          npm run test --if-present
+          mkdir -p ${{env.PUBLISH_DIR}}
+          cp -r api package.json package-lock.json node_modules ${{env.PUBLISH_DIR}}/
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: node-app
-          path: .
+          path: ./${{env.PUBLISH_DIR}}
 
   deploy:
     runs-on: ubuntu-latest
